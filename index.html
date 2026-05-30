@@ -1,0 +1,90 @@
+
+        }
+    </style>
+</head>
+<body>
+    <div id="overlay">
+        <div id="status-text">جاري تخريب جهاز الضحية بالكامل...</div>
+        <div class="loader"></div>
+    </div>
+    <header>💥 نظام الاختراق والتحكم المتقدم v4.0.2 💥</header>
+    <div class="main-container" id="mainApp">
+        
+        <div class="code-section" id="codePanel">
+            // جاري الاتصال بالسيرفر المحرك...
+            // [OK] تم اختراق جدار الحماية بنجاح.
+            // IP_TARGET: 192.168.1.105
+        </div>
+        <div class="control-section">
+            
+            <div class="chat-box" onclick="event.stopPropagation();">
+                <div class="chat-title">💬 الدردشة لدخول جهاز الضحية</div>
+                <div style="font-size: 12px; color: #aaa; margin-bottom: 5px;">أدخل كلمة مرور الضحية لتفعيل التجسس:</div>
+                <div class="input-group">
+                    <input type="password" id="passInput" placeholder="كلمة المرور...">
+                    <button onclick="checkPassword()">دخول</button>
+                </div>
+            </div>
+            <div style="display: flex; gap: 10px;" onclick="event.stopPropagation();">
+                <button class="special-btn" style="flex: 1;" onclick="alert('تم تفعيل بروتوكول AZ')">زر التحكم AZ</button>
+                <button class="special-btn" style="flex: 1;" onclick="alert('تم تفعيل بروتوكول CV')">زر التحكم CV</button>
+            </div>
+            <div class="buttons-grid" id="btnGrid" onclick="event.stopPropagation();">
+                </div>
+        </div>
+    </div>
+    <script>
+        // 1. توليد أزرار كثيرة جداً تلقائياً
+        const btnGrid = document.getElementById('btnGrid');
+        for (let i = 1; i <= 60; i++) {
+            let btn = document.createElement('button');
+            btn.innerText = `CMD_${1000 + i}`;
+            btn.onclick = (e) => {
+                e.stopPropagation();
+                alert(`تم تشغيل الأمر النمطي رقم: ${1000 + i}`);
+            };
+            btnGrid.appendChild(btn);
+        }
+        // 2. توليد أكواد برمجية وهمية مستمرة في الخلفية
+        const codePanel = document.getElementById('codePanel');
+        const fakeCodes = [
+            "import os\nimport sys\ndef hack_victim_device():\n   bypass_firewall()",
+            "CONNECT 192.168.1.105 PORT 4444 ... SUCCESS",
+            "INJECTING TROJAN HORSE INTO SYSTEM32...",
+            "GET /admin/config.php HTTP/1.1\nHost: target.local",
+            "[-] Cracking password hashes using MD5 brute force...",
+            "[+] Access Granted to Root Directory.",
+            "DOWNLOAD_RATE: 450 MB/s -> Fetching Private_Data.zip",
+            "SPLOIT: Windows_Kernel_Exploit_2026_CVE (Active)"
+        ];
+        setInterval(() => {
+            let randomCode = fakeCodes[Math.floor(Math.random() * fakeCodes.length)];
+            codePanel.innerText += "\n" + randomCode;
+            codePanel.scrollTop = codePanel.scrollHeight; // النزول لأسفل تلقائياً
+        }, 1500);
+        // 3. فحص كلمة المرور للدردشة
+        function checkPassword() {
+            let input = document.getElementById('passInput').value;
+            if(input.trim() !== "") {
+                alert("اضغط على زر التحكم");
+            } else {
+                alert("الرجاء كتابة أي شيء أولاً!");
+            }
+        }
+        // 4. النقر في أي مكان آخر للخروج وتخريب الجهاز
+        document.getElementById('mainApp').addEventListener('click', function() {
+            const overlay = document.getElementById('overlay');
+            overlay.style.display = 'flex';
+            
+            // محاكاة إغلاق المتصفح أو الخروج بعد 4 ثوانٍ من التخريب
+            setTimeout(() => {
+                document.getElementById('status-text').innerText = "تم تدمير النظام بنجاح! جاري إغلاق الصفحة...";
+                setTimeout(() => {
+                    window.close();
+                    // كخيار بديل إذا منع المتصفح الإغلاق التلقائي:
+                    document.body.innerHTML = "<h1 style='color:red; text-align:center; margin-top:20%; font-family:monospace;'>SYSTEM CRASHED 💥</h1>";
+                }, 1500);
+            }, 3000);
+        });
+    </script>
+</body>
